@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>医跃 MedLeap - 医学背景转行AI工作平台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- ===== 状态栏 ===== -->
+  <div class="status-bar">
+    <span class="time" id="status-time">9:41</span>
+    <span class="icons">
+      <span style="font-size:11px">●●●●</span>
+      <span style="font-size:11px">📶</span>
+      <span style="font-size:11px">🔋</span>
+    </span>
+  </div>
+
+  <!-- ===== 首页：冲刺看板 ===== -->
+  <div class="page active" id="page-dashboard">
+    <!-- Hero冲刺横幅 -->
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-title">🚀 30天AI转行冲刺</div>
+        <div class="hero-subtitle">医学背景 → 医疗AI产品/应用岗</div>
+        <div class="hero-countdown">
+          <span class="number" id="countdown-day">5</span>
+          <span class="unit">天</span>
+          <span class="label">/ 30天</span>
+        </div>
+        <div class="hero-progress">
+          <div class="hero-progress-bar">
+            <div class="hero-progress-fill" id="hero-progress-fill" style="width: 17%"></div>
+          </div>
+          <div class="hero-progress-text">
+            <span>总进度</span>
+            <span id="hero-progress-percent">17%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-value">4/30</div>
+        <div class="stat-label">已完成任务</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value">4</div>
+        <div class="stat-label">连续学习天数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💡</div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">AI灵感记录</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value">6</div>
+        <div class="stat-label">关注岗位</div>
+      </div>
+    </div>
+
+    <!-- 今日任务 -->
+    <div class="section-title">
+      <span class="emoji">📌</span> 今日任务
+    </div>
+    <div class="today-tasks" id="today-tasks"></div>
+
+    <!-- 快捷入口 -->
+    <div class="section-title">
+      <span class="emoji">⚡</span> 快捷入口
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card card-clickable" onclick="switchPage('literature'); setTimeout(searchLiterature, 100)">
+        <div class="stat-icon">📄</div>
+        <div class="stat-label" style="font-weight:600; color:var(--primary)">找文献+生成PPT</div>
+      </div>
+      <div class="stat-card card-clickable" onclick="addInspiration()">
+        <div class="stat-icon">💡</div>
+        <div class="stat-label" style="font-weight:600; color:var(--secondary-dark)">记录临床灵感</div>
+      </div>
+      <div class="stat-card card-clickable" onclick="switchPage('knowledge')">
+        <div class="stat-icon">🧠</div>
+        <div class="stat-label" style="font-weight:600; color:#B8860B">知识库</div>
+      </div>
+      <div class="stat-card card-clickable" onclick="switchPage('jobs')">
+        <div class="stat-icon">💼</div>
+        <div class="stat-label" style="font-weight:600; color:#0288D1">求职看板</div>
+      </div>
+    </div>
+
+    <!-- 本周学习概览 -->
+    <div class="section-title">
+      <span class="emoji">📅</span> 本周学习
+    </div>
+    <div class="card" style="margin:0 16px" onclick="switchPage('learning')">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+        <span style="font-weight:700; font-size:16px">第一周：AI基础概念入门</span>
+        <span class="tag tag-primary">进行中</span>
+      </div>
+      <div style="font-size:13px; color:var(--text-secondary); margin-bottom:10px">从零理解大模型与AI应用</div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 57%"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:12px; color:var(--text-light)">
+        <span>4/7 天完成</span>
+        <span>57%</span>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- ===== 学习中心 ===== -->
+  <div class="page" id="page-learning">
+    <div class="section-title">
+      <span class="emoji">🎓</span> 学习中心
+    </div>
+
+    <!-- 周选择器 -->
+    <div class="week-selector">
+      <div class="week-tab active" data-week="week1" onclick="renderLearningCenter('week1')">第1周</div>
+      <div class="week-tab" data-week="week2" onclick="renderLearningCenter('week2')">第2周</div>
+      <div class="week-tab" data-week="week3" onclick="renderLearningCenter('week3')">第3周</div>
+      <div class="week-tab" data-week="week4" onclick="renderLearningCenter('week4')">第4周</div>
+    </div>
+
+    <!-- 本周主题 -->
+    <div class="card" style="margin:0 16px; background:linear-gradient(135deg, rgba(255,107,107,0.08), rgba(78,205,196,0.08))">
+      <div id="week-title" style="font-weight:700; font-size:17px; margin-bottom:4px">第一周：AI基础概念入门</div>
+      <div id="week-subtitle" style="font-size:13px; color:var(--text-secondary)">从零理解大模型与AI应用</div>
+    </div>
+
+    <!-- 学习路径 -->
+    <div class="section-title">
+      <span class="emoji">🛤️</span> 学习路径
+    </div>
+    <div class="learning-path" id="learning-path"></div>
+
+    <!-- 开源项目推荐 -->
+    <div class="section-title">
+      <span class="emoji">📦</span> 推荐开源项目
+    </div>
+    <div style="margin:0 16px 8px; font-size:13px; color:var(--text-secondary)">
+      💡 视频建议：参考优秀开源项目学习，是零基础快速上手的有效方法
+    </div>
+    <div id="project-list" style="margin:0 16px"></div>
+
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- ===== 知识库 ===== -->
+  <div class="page" id="page-knowledge">
+    <div class="section-title">
+      <span class="emoji">🧠</span> 知识库
+    </div>
+
+    <!-- 搜索栏 -->
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="搜索笔记、灵感、文献...">
+    </div>
+
+    <!-- 标签云 -->
+    <div class="tag-cloud">
+      <span class="tag tag-primary active" data-tag="all" onclick="renderKnowledge('all')">全部</span>
+      <span class="tag tag-secondary" data-tag="AI基础" onclick="renderKnowledge('AI基础')">AI基础</span>
+      <span class="tag tag-secondary" data-tag="技术" onclick="renderKnowledge('技术')">技术</span>
+      <span class="tag tag-secondary" data-tag="医疗AI" onclick="renderKnowledge('医疗AI')">医疗AI</span>
+      <span class="tag tag-secondary" data-tag="血透" onclick="renderKnowledge('血透')">血透</span>
+      <span class="tag tag-secondary" data-tag="临床灵感" onclick="renderKnowledge('临床灵感')">临床灵感</span>
+      <span class="tag tag-secondary" data-tag="求职" onclick="renderKnowledge('求职')">求职</span>
+      <span class="tag tag-secondary" data-tag="编程" onclick="renderKnowledge('编程')">编程</span>
+      <span class="tag tag-secondary" data-tag="科室分享" onclick="renderKnowledge('科室分享')">科室分享</span>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div style="display:flex; gap:8px; margin:0 16px 12px">
+      <button class="btn btn-primary btn-sm" style="flex:1" onclick="addInspiration()">💡 记录灵感</button>
+      <button class="btn btn-secondary btn-sm" style="flex:1" onclick="showToast('新建笔记页面')">📝 新建笔记</button>
+    </div>
+
+    <!-- 知识卡片列表 -->
+    <div id="knowledge-list"></div>
+
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- ===== 文献工坊 ===== -->
+  <div class="page" id="page-literature">
+    <div class="section-title">
+      <span class="emoji">📄</span> 文献工坊
+    </div>
+
+    <!-- 搜索框 -->
+    <div style="margin:0 16px 16px">
+      <div style="display:flex; gap:8px">
+        <input class="input-box" id="lit-search" placeholder="输入关键词，如：血透 AI 营养" style="flex:1" onkeypress="if(event.key==='Enter') searchLiterature()">
+        <button class="btn btn-primary" onclick="searchLiterature()">🔍</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap">
+        <span class="tag tag-primary" style="cursor:pointer" onclick="document.getElementById('lit-search').value='血透'; searchLiterature()">血透</span>
+        <span class="tag tag-secondary" style="cursor:pointer" onclick="document.getElementById('lit-search').value='肾脏病 大模型'; searchLiterature()">肾脏病+大模型</span>
+        <span class="tag tag-accent" style="cursor:pointer" onclick="document.getElementById('lit-search').value='并发症'; searchLiterature()">并发症预测</span>
+        <span class="tag tag-info" style="cursor:pointer" onclick="document.getElementById('lit-search').value='营养'; searchLiterature()">营养管理</span>
+      </div>
+    </div>
+
+    <!-- 工作流说明 -->
+    <div class="card" style="margin:0 16px; background:linear-gradient(135deg, rgba(78,205,196,0.08), rgba(79,195,247,0.08))">
+      <div style="font-weight:700; font-size:15px; margin-bottom:10px">🔄 文献工作流</div>
+      <div class="literature-flow" style="margin:0">
+        <div class="flow-step">
+          <div class="flow-line"></div>
+          <div class="flow-icon" style="background:rgba(255,107,107,0.1)">🔑</div>
+          <div class="flow-content">
+            <div class="flow-title">输入关键词</div>
+            <div class="flow-desc">输入血透、肾脏病等关键词</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-line"></div>
+          <div class="flow-icon" style="background:rgba(78,205,196,0.12)">🔍</div>
+          <div class="flow-content">
+            <div class="flow-title">AI检索文献</div>
+            <div class="flow-desc">自动搜索相关学术文献</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-line"></div>
+          <div class="flow-icon" style="background:rgba(255,230,109,0.2)">📝</div>
+          <div class="flow-content">
+            <div class="flow-title">AI总结摘要</div>
+            <div class="flow-desc">自动提取核心发现和结论</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon" style="background:rgba(107,207,127,0.12)">📊</div>
+          <div class="flow-content">
+            <div class="flow-title">生成PPT+引用</div>
+            <div class="flow-desc">一键生成科室分享PPT，附引用文献</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 搜索结果 -->
+    <div id="lit-results"></div>
+
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- ===== 求职中心 ===== -->
+  <div class="page" id="page-jobs">
+    <div class="section-title">
+      <span class="emoji">💼</span> 求职中心
+    </div>
+
+    <!-- 求职漏斗 -->
+    <div class="job-funnel" id="job-funnel"></div>
+
+    <!-- 快捷操作 -->
+    <div style="display:flex; gap:8px; margin:0 16px 12px">
+      <button class="btn btn-primary btn-sm" style="flex:1" onclick="addJob()">➕ 添加岗位</button>
+      <button class="btn btn-secondary btn-sm" style="flex:1" onclick="showToast('简历管理功能已打开')">📄 简历管理</button>
+    </div>
+
+    <!-- 作品集进度 -->
+    <div class="card" style="margin:0 16px">
+      <div style="font-weight:700; font-size:15px; margin-bottom:10px">🎨 作品集进度</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+        <div style="font-size:13px; color:var(--text-secondary)">
+          <div>✅ 个人作品集网页</div>
+          <div style="font-size:11px; color:var(--text-light)">第22天开始</div>
+        </div>
+        <div style="font-size:13px; color:var(--text-secondary)">
+          <div>⬜ 血透AI助手Demo</div>
+          <div style="font-size:11px; color:var(--text-light)">第17天开始</div>
+        </div>
+        <div style="font-size:13px; color:var(--text-secondary)">
+          <div>⬜ 文献分析工具</div>
+          <div style="font-size:11px; color:var(--text-light)">第18天开始</div>
+        </div>
+        <div style="font-size:13px; color:var(--text-secondary)">
+          <div>⬜ 学习博客</div>
+          <div style="font-size:11px; color:var(--text-light)">持续更新</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 岗位列表 -->
+    <div class="section-title">
+      <span class="emoji">🎯</span> 目标岗位
+    </div>
+    <div id="job-list"></div>
+
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- ===== AI助手 ===== -->
+  <div class="page" id="page-ai">
+    <div class="section-title">
+      <span class="emoji">🤖</span> AI助手
+    </div>
+
+    <!-- 快捷问题 -->
+    <div class="quick-questions" id="quick-questions">
+      <!-- 由JS填充 -->
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-messages" id="chat-messages"></div>
+    </div>
+
+    <!-- 输入栏 -->
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" placeholder="问我任何问题..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- ===== 底部导航 ===== -->
+  <div class="bottom-nav">
+    <div class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">首页</span>
+    </div>
+    <div class="nav-item" data-page="learning" onclick="switchPage('learning')">
+      <span class="nav-icon">🎓</span>
+      <span class="nav-label">学习</span>
+    </div>
+    <div class="nav-item" data-page="knowledge" onclick="switchPage('knowledge')">
+      <span class="nav-icon">🧠</span>
+      <span class="nav-label">知识库</span>
+    </div>
+    <div class="nav-item" data-page="literature" onclick="switchPage('literature')">
+      <span class="nav-icon">📄</span>
+      <span class="nav-label">文献</span>
+    </div>
+    <div class="nav-item" data-page="jobs" onclick="switchPage('jobs')">
+      <span class="nav-icon">💼</span>
+      <span class="nav-label">求职</span>
+    </div>
+    <div class="nav-item" data-page="ai" onclick="switchPage('ai')">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-label">AI助手</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 通用模态弹窗 ===== -->
+<div class="modal-overlay" id="universal-modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title">标题</div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
